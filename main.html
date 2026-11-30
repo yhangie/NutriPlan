@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPlan - Personalized Diet Planner</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="header">
+        <h1>🥗 Nutri<span>Plan</span></h1>
+        <p>Your personalized, evidence-based diet planning system</p>
+    </div>
+
+    <div class="container">
+        <!-- Progress Bar -->
+        <div class="progress-bar" id="progressBar">
+            <div class="progress-step active" data-step="1">
+                <span class="step-num">1</span>
+                <span>Profile</span>
+            </div>
+            <div class="progress-step" data-step="2">
+                <span class="step-num">2</span>
+                <span>Preferences</span>
+            </div>
+            <div class="progress-step" data-step="3">
+                <span class="step-num">3</span>
+                <span>Health</span>
+            </div>
+            <div class="progress-step" data-step="4">
+                <span class="step-num">4</span>
+                <span>Lifestyle</span>
+            </div>
+        </div>
+
+        <!-- Form Sections -->
+        <div id="formContainer">
+            <!-- Step 1: Basic Profile -->
+            <div class="form-section active" id="step1">
+                <div class="card">
+                    <div class="card-title"><span class="icon">👤</span> Basic Profile</div>
+                    <div class="card-subtitle">Tell us about yourself so we can calculate your nutritional needs accurately.</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" id="age" placeholder="e.g., 32" min="16" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="gender">
+                                <option value="">Select gender</option>
+                                <option value="female">Female</option>
+                                <option value="male">Male</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Current Weight (kg)</label>
+                            <input type="number" id="weight" placeholder="e.g., 70" min="30" max="300" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Height (cm)</label>
+                            <input type="number" id="height" placeholder="e.g., 165" min="100" max="250">
+                        </div>
+                        <div class="form-group">
+                            <label>Activity Level</label>
+                            <select id="activity">
+                                <option value="">Select activity level</option>
+                                <option value="sedentary">Sedentary (little/no exercise)</option>
+                                <option value="light">Lightly active (1-3 days/week)</option>
+                                <option value="moderate">Moderately active (3-5 days/week)</option>
+                                <option value="active">Very active (6-7 days/week)</option>
+                                <option value="extreme">Extremely active (athlete)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Primary Goal</label>
+                            <select id="goal">
+                                <option value="">Select your goal</option>
+                                <option value="lose">Lose weight</option>
+                                <option value="gain">Gain muscle/weight</option>
+                                <option value="maintain">Maintain weight</option>
+                                <option value="manage">Manage health condition</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="weightGoalGroup" style="display:none;">
+                            <label>Target Weight Change (kg)</label>
+                            <input type="number" id="weightGoal" placeholder="e.g., 5" min="1" max="50" step="0.5">
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <div></div>
+                    <button class="btn btn-primary" onclick="nextStep(2)">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Dietary Preferences -->
+            <div class="form-section" id="step2">
+                <div class="card">
+                    <div class="card-title"><span class="icon">🍽️</span> Dietary Preferences</div>
+                    <div class="card-subtitle">Select your preferred eating style and cuisine types.</div>
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label>Diet Type (select one)</label>
+                        <div class="chip-container" id="dietTypeChips">
+                            <div class="chip" data-value="standard">Standard</div>
+                            <div class="chip" data-value="vegetarian">Vegetarian</div>
+                            <div class="chip" data-value="vegan">Vegan</div>
+                            <div class="chip" data-value="mediterranean">Mediterranean</div>
+                            <div class="chip" data-value="keto">Keto</div>
+                            <div class="chip" data-value="paleo">Paleo</div>
+                            <div class="chip" data-value="halal">Halal</div>
+                            <div class="chip" data-value="pescatarian">Pescatarian</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Cuisines/Foods (type and press Enter)</label>
+                        <input type="text" id="preferredFoods" placeholder="e.g., Mexican, Asian, chicken, oats...">
+                        <div class="chip-container" id="preferredChips" style="margin-top: 0.5rem;"></div>
+                    </div>
+                    <div class="form-group" style="margin-top: 1.5rem;">
+                        <label>Foods You Dislike (type and press Enter)</label>
+                        <input type="text" id="dislikedFoods" placeholder="e.g., fish, mushrooms, olives...">
+                        <div class="chip-container" id="dislikedChips" style="margin-top: 0.5rem;"></div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevStep(1)">← Back</button>
+                    <button class="btn btn-primary" onclick="nextStep(3)">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Health & Allergies -->
+            <div class="form-section" id="step3">
+                <div class="card">
+                    <div class="card-title"><span class="icon">⚠️</span> Food Allergies & Intolerances</div>
+                    <div class="card-subtitle">Critical: These will be strictly avoided in your plan. Select all that apply.</div>
+                    <div class="chip-container" id="allergyChips">
+                        <div class="chip" data-value="peanuts">Peanuts</div>
+                        <div class="chip" data-value="tree-nuts">Tree Nuts</div>
+                        <div class="chip" data-value="dairy">Dairy/Lactose</div>
+                        <div class="chip" data-value="gluten">Gluten</div>
+                        <div class="chip" data-value="eggs">Eggs</div>
+                        <div class="chip" data-value="soy">Soy</div>
+                        <div class="chip" data-value="shellfish">Shellfish</div>
+                        <div class="chip" data-value="fish">Fish</div>
+                        <div class="chip" data-value="sesame">Sesame</div>
+                        <div class="chip" data-value="none">None</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span class="icon">🏥</span> Health Conditions</div>
+                    <div class="card-subtitle">Select any conditions that apply. This helps us tailor your plan safely.</div>
+                    <div class="chip-container" id="healthChips">
+                        <div class="chip" data-value="none">None</div>
+                        <div class="chip" data-value="pcos">PCOS</div>
+                        <div class="chip" data-value="hypertension">Hypertension</div>
+                        <div class="chip" data-value="diabetes2">Type 2 Diabetes</div>
+                        <div class="chip" data-value="diabetes1">Type 1 Diabetes</div>
+                        <div class="chip" data-value="high-cholesterol">High Cholesterol</div>
+                        <div class="chip" data-value="thyroid">Thyroid Issues</div>
+                        <div class="chip" data-value="ibs">IBS</div>
+                        <div class="chip" data-value="anemia">Anemia</div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevStep(2)">← Back</button>
+                    <button class="btn btn-primary" onclick="nextStep(4)">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Lifestyle -->
+            <div class="form-section" id="step4">
+                <div class="card">
+                    <div class="card-title"><span class="icon">⏰</span> Lifestyle Constraints</div>
+                    <div class="card-subtitle">Help us create a plan that fits your real life.</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Budget Level</label>
+                            <select id="budget">
+                                <option value="">Select budget</option>
+                                <option value="low">Budget-friendly</option>
+                                <option value="medium">Moderate</option>
+                                <option value="high">No limit</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Max Prep Time per Meal</label>
+                            <select id="prepTime">
+                                <option value="">Select time</option>
+                                <option value="10">Under 10 minutes</option>
+                                <option value="20">Under 20 minutes</option>
+                                <option value="30">Under 30 minutes</option>
+                                <option value="45">Under 45 minutes</option>
+                                <option value="60">No time limit</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Meals per Day</label>
+                            <select id="mealsPerDay">
+                                <option value="3">3 meals</option>
+                                <option value="4">3 meals + 1 snack</option>
+                                <option value="5" selected>3 meals + 2 snacks</option>
+                                <option value="6">3 meals + 3 snacks</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Cooking Days</label>
+                            <select id="cookingDays">
+                                <option value="all">Every day</option>
+                                <option value="weekdays">Weekdays only</option>
+                                <option value="weekends">Weekends only</option>
+                                <option value="batch">Batch cook once/week</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 1.25rem;">
+                        <label>Additional Notes (optional)</label>
+                        <textarea id="notes" placeholder="Any other preferences, restrictions, or details we should know..."></textarea>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevStep(3)">← Back</button>
+                    <button class="btn btn-accent" onclick="generatePlan()">✨ Generate My Plan</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="results-container" id="resultsContainer">
+            <div class="result-section fade-in-up" style="animation-delay: 0.1s;">
+                <h3><span class="section-icon">📋</span> Profile Summary & Strategy</h3>
+                <div class="summary-box" id="summaryBox"></div>
+                <div class="profile-tags" id="profileTags"></div>
+            </div>
+
+            <div class="result-section fade-in-up" style="animation-delay: 0.2s;">
+                <h3><span class="section-icon">🎯</span> Nutritional Targets</h3>
+                <div id="calorieExplanation"></div>
+                <div class="calorie-badge" id="calorieBadge"></div>
+                <div class="macro-cards" id="macroCards"></div>
+            </div>
+
+            <div class="result-section fade-in-up" style="animation-delay: 0.3s;">
+                <h3><span class="section-icon">🍳</span> Sample Meal Plan (1 Day)</h3>
+                <div class="meal-plan" id="mealPlan"></div>
+            </div>
+
+            <div class="result-section fade-in-up" style="animation-delay: 0.4s;">
+                <h3><span class="section-icon">🛒</span> Consolidated Grocery List</h3>
+                <div class="grocery-list" id="groceryList"></div>
+            </div>
+
+            <div class="result-section fade-in-up" style="animation-delay: 0.5s;">
+                <h3><span class="section-icon">💧</span> Hydration & Lifestyle Tips</h3>
+                <div id="hydrationGoal"></div>
+                <div class="tips-list" id="tipsList"></div>
+            </div>
+
+            <div class="result-section fade-in-up" style="animation-delay: 0.6s;">
+                <div class="disclaimer">
+                    <h4>⚕️ Medical Disclaimer</h4>
+                    <p>This diet plan is generated for <strong>educational and informational purposes only</strong> and does not constitute medical advice, diagnosis, or treatment. Always consult your physician or a licensed registered dietitian before making significant dietary changes, especially if you have existing health conditions, are pregnant/nursing, or take medications. Individual needs may vary. The creators of this tool are not liable for any adverse effects resulting from the use of this information.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-reset" onclick="resetForm()">🔄 Create New Plan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+        <div class="loading-text">Crafting your personalized plan...</div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
